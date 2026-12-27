@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10191f" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Prescriptions">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Prescriptions</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="gear" viewBox="0 0 24 24">
+      <path d="m9.4 3 .4-1h4.4l.5 1.5q.2 1 1.3 1.5l.6.3q.8.5 1.8.2l1.5-.3 2.2 3.9-1 1.1q-.7.8-.7 1.8t.7 1.8l1 1.1-2.2 3.9-1.5-.3q-1-.3-1.8.2l-.6.3q-1.1.5-1.3 1.5l-.5 1.5H9.8l-.5-1.5Q9 19.5 8 19l-.6-.3q-.8-.5-1.8-.2l-1.5.3-2.2-3.9 1-1.1q.7-.8.7-1.8t-.7-1.8l-1-1.1 2.2-3.9 1.5.3q1 .3 1.8-.2L8 5q1-.5 1.4-2Z"/>
+      <circle cx="12" cy="12" r="3.4"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24">
+      <path d="M6 7h12a2 2 0 0 1 2 1.8l1 11A2 2 0 0 1 19 22H5a2 2 0 0 1-2-2.2l1-11A2 2 0 0 1 6 7Z"/>
+      <path d="M8.5 10V5.5a3.5 3.5 0 1 1 7 0V10"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="11" rx="2.5"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24">
+      <path d="M3 6h18m-12 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-10 0 1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <noscript>Enable JavaScript to use Prescriptions.</noscript>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <section id="home" aria-labelledby="home-title">
+      <header>
+        <img class="logo" src="./icons/icon-192.png" alt="" width="48" height="48">
+        <h1 id="home-title" tabindex="-1">Prescriptions</h1>
+        <button class="secondary pill" id="admin-button">
+          <svg aria-hidden="true"><use href="#gear"/></svg>Admin
+        </button>
+      </header>
+      <div class="card empty" id="empty">
+        <img src="./medications.svg" alt="" width="248" height="184">
+        <h2>No prescriptions yet</h2>
+        <p>Add your first medication to start your list.</p>
+        <button id="start" class="primary">
+          <svg aria-hidden="true"><use href="#plus"/></svg>Add prescription
+        </button>
+      </div>
+      <div id="medications" class="card" hidden>
+        <div class="list-heading">
+          <h2>Medications</h2>
+          <button id="toggle-all" class="text-button">Select all</button>
+        </div>
+        <ul id="choices"></ul>
+      </div>
+      <div class="actions">
+        <button id="buy-button" class="primary" disabled>
+          <svg aria-hidden="true"><use href="#bag"/></svg>Buy
+          <span id="count" aria-live="polite">0</span>
+        </button>
+        <p class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Stored only on this device</p>
+      </div>
+    </section>
+
+    <section id="admin" aria-labelledby="admin-title" hidden>
+      <header>
+        <img class="logo" src="./icons/icon-192.png" alt="" width="48" height="48">
+        <h1 id="admin-title" tabindex="-1">Admin</h1>
+        <button id="add" class="secondary pill" aria-label="Add prescription">
+          <svg aria-hidden="true"><use href="#plus"/></svg>Add
+        </button>
+      </header>
+      <form id="editor" autocomplete="off" spellcheck="false" autocorrect="off" novalidate>
+        <div id="drafts"></div>
+        <p id="no-drafts" class="card" hidden>Your list is empty.</p>
+        <div class="actions">
+          <p id="form-error" class="notice" role="alert" hidden></p>
+          <div class="buttons">
+            <button type="button" id="cancel" class="secondary">Cancel</button>
+            <button type="submit" class="primary">Save changes</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="buy" aria-labelledby="buy-title" hidden>
+      <button id="back" class="secondary pill">
+        <svg aria-hidden="true"><use href="#arrow"/></svg>Back
+      </button>
+      <h1 id="buy-title" lang="th" tabindex="-1">รายการยาที่ต้องการซื้อ</h1>
+      <ul id="shopping-list" class="card"></ul>
+    </section>
+
+    <p class="notice" id="offline-error" role="status" hidden>Offline setup failed. Reopen the app online to try again.</p>
+  </main>
+
+  <template id="choice">
+    <li>
+      <label class="choice">
+        <input type="checkbox">
+        <span class="description"><bdi class="name"></bdi> <bdi class="dosage"></bdi></span>
+        <span class="amount" lang="th"></span>
+      </label>
+    </li>
+  </template>
+
+  <template id="draft">
+    <div class="card draft" role="group">
+      <div class="draft-heading">
+        <h2></h2>
+        <button type="button" class="up" aria-label="Move up"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" class="down" aria-label="Move down"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" class="delete" aria-label="Delete prescription"><svg aria-hidden="true"><use href="#trash"/></svg></button>
+      </div>
+      <div class="fields">
+        <label>Medication name<input class="name" type="text" autocapitalize="off" required></label>
+        <label>Dosage<input class="dosage" type="text" placeholder="e.g. 80 mg" autocapitalize="off" required></label>
+        <label>Purchase quantity<input class="quantity" type="text" inputmode="numeric" pattern="[0-9]+" required></label>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

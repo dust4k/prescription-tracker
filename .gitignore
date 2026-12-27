@@ -1,0 +1,9 @@
+# Editor, OS and local test artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.tmp/
+node_modules/
